@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vid-vid – Random Video Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">🎲 <span>vid-vid</span></div>
+    <div class="online-indicator">
+      <span class="dot"></span>
+      <span id="online-count">0</span> online
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main>
+    <!-- Video area -->
+    <section class="video-area">
+      <div class="video-wrapper" id="stranger-wrapper">
+        <video id="stranger-video" autoplay playsinline></video>
+        <div class="video-label">Stranger</div>
+        <!-- Overlay shown when not connected -->
+        <div class="video-overlay" id="stranger-overlay">
+          <div class="overlay-content">
+            <div id="status-icon">🎲</div>
+            <p id="status-text">Press <strong>Start</strong> to meet someone</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-wrapper self-wrapper">
+        <video id="local-video" autoplay playsinline muted></video>
+        <div class="video-label">You</div>
+      </div>
+    </section>
+
+    <!-- Chat + controls -->
+    <aside class="chat-panel">
+      <div class="chat-messages" id="chat-messages">
+        <div class="system-msg">Welcome to vid-vid! Press <strong>Start</strong> to be randomly matched with a stranger.</div>
+      </div>
+
+      <form class="chat-input-row" id="chat-form" autocomplete="off">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="Type a message…"
+          maxlength="500"
+          disabled
+        />
+        <button type="submit" id="send-btn" disabled>Send</button>
+      </form>
+
+      <div class="controls">
+        <button id="start-btn" class="btn btn-start">Start</button>
+        <button id="next-btn" class="btn btn-next" disabled>Next ⏭</button>
+        <button id="stop-btn" class="btn btn-stop" disabled>Stop ■</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <ul class="footer-rules">
+      <li>Be respectful</li>
+      <li>No nudity or harassment</li>
+      <li>You are anonymous</li>
+    </ul>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
